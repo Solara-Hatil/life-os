@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Change these and the whole app follows */
+:root {
+  --page: #140A0D;
+  --card: #2A0F18;
+  --accent: #8E2042;
+  --text: #F5E9DD;
+  --line: #C9917F55;
+  --gold: #C9917F;
+  --tint: transparent;
+}
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-ink: var(--text);
+  --color-line: var(--line);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+body { background: var(--page); color: var(--text); font-family: var(--font-sans); color-scheme: dark; min-height: 100vh; background-image: linear-gradient(var(--tint), transparent 60vh); background-repeat: no-repeat; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pill { min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 0 14px; font-size: 14px; white-space: nowrap; }
+.field { min-width: 0; flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); padding: 0 12px; font-size: 16px; }
+.check { width: 22px; height: 22px; accent-color: var(--accent); }
+.no-bar { scrollbar-width: none; }
+@media print { nav, header .controls { display: none !important; } }
+
+:root[data-theme="pink"] { --page: #FBEDEF; --card: #FFF9F9; --accent: #F2B8C6; --text: #3A1520; --line: #A8536A55; --gold: #A8536A; }
+:root[data-theme="ice"] { --page: #EAF4F9; --card: #FAFDFF; --accent: #B7DCEC; --text: #12303F; --line: #3F7C9855; --gold: #3F7C98; }
+:root[data-theme="pink"] body, :root[data-theme="ice"] body { color-scheme: light; }
+:root[data-period="Morning"] { --tint: #F2A98333; }
+:root[data-period="Day"] { --tint: #F5E3A52E; }
+:root[data-period="Evening"] { --tint: #6B5BB53D; }
+:root[data-pond="on"] .bg-card { background: color-mix(in srgb, var(--card) 86%, transparent); }
+.folder { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 4px 18px 18px 18px; }
+.folder::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 45%; height: 12px; background: var(--accent); border-radius: 10px 10px 0 0; }
+@media print { :root, :root[data-theme] { --page: #fff; --card: #fff; --text: #000; --tint: transparent; } }
+
+.scene { position: relative; overflow: hidden; margin-bottom: 12px; padding: 48px 16px; text-align: center; border-radius: 18px; color: #F5E9DD; }
+.scene::before { content: ""; position: absolute; inset: -60px; animation: drift 6s linear infinite; }
+.scene-rain { background: #1D2B3A; } .scene-rain::before { background: repeating-linear-gradient(105deg, transparent 0 18px, #ffffff22 18px 19px); }
+.scene-stars { background: #17102B; } .scene-stars::before { background: radial-gradient(#fff 1px, transparent 2px) 0 0 / 60px 60px; }
+.scene-dawn { background: linear-gradient(#4A2348, #A65360); } .scene-dawn::before { background: radial-gradient(circle at 50% 80%, #FFD3A588, transparent 35%); animation: glow 5s ease-in-out infinite alternate; }
+.flip { animation: flip .4s ease-out; }
+@keyframes drift { to { transform: translateY(60px); } }
+@keyframes glow { to { opacity: .35; } }
+@keyframes flip { from { transform: rotateY(80deg); } }
+@media (prefers-reduced-motion: reduce) { .scene::before, .flip { animation: none !important; } }
