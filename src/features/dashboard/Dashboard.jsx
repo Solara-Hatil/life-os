@@ -1,3 +1,4 @@
+import { PlannerEditor } from '../planner/Planner.jsx'
 import { Breathe, ScreenBreak, Supplements, Workout, MoodMonth, Cycle } from '../life/Health.jsx'
 import { Jars, MoneyMonth } from '../life/Money.jsx'
 import { Meals, HomeCare, Spaces } from '../life/Home.jsx'
@@ -20,6 +21,7 @@ import Todos from './Todos.jsx'
 
 // [id, name, component, folder]
 export const MODULES = [
+  ['planner', '2027 Planner', PlannerEditor, 'Planner'],
   ['breathe', 'Breathe', Breathe, 'Wellbeing'],
   ['break', 'Screen Break', ScreenBreak, 'Wellbeing'],
   ['supplements', 'Supplements', Supplements, 'Wellbeing'],

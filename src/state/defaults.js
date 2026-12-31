@@ -30,6 +30,7 @@ export const defaults = {
   meals: {}, chores: [], spaces: [],
   supplements: [], supplementLog: {}, workouts: {}, workoutDone: {},
   walking: {}, walkGoal: '', cycle: [],
+  planner: { quarters: {}, months: {}, goals: {}, reflections: {} },
   hidden: {}, // module id -> true when switched off
   pixels: {}, pours: {}, sleep: {}, movement: {}, careLog: {},
   care: {

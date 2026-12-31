@@ -48,3 +48,21 @@ body { background: var(--page); color: var(--text); font-family: var(--font-sans
 @keyframes glow { to { opacity: .35; } }
 @keyframes flip { from { transform: rotateY(80deg); } }
 @media (prefers-reduced-motion: reduce) { .scene::before, .flip { animation: none !important; } }
+
+#print-sheet { display: none; }
+@page { size: A4; margin: 12mm; }
+@media print {
+  #root { display: none; }
+  body { min-height: 0; background: #fff; color: #000; }
+  #print-sheet { display: block; font-size: 10pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #print-sheet section { break-after: page; }
+  #print-sheet section:last-child { break-after: auto; }
+  #print-sheet h1 { font: 28pt var(--font-display); }
+  #print-sheet h2 { font: 18pt var(--font-display); margin-bottom: 4mm; }
+  #print-sheet h3 { font-weight: 600; }
+  #print-sheet .box { border: 1px solid #555; border-radius: 3mm; padding: 3mm; margin-top: 4mm; overflow: hidden; }
+  #print-sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; white-space: normal; }
+  #print-sheet th, #print-sheet td { border: 1px solid #555; padding: 1.5mm; text-align: left; vertical-align: top; }
+  #print-sheet .grid365 th, #print-sheet .grid365 td { height: 7.2mm; padding: 0 1mm; font-size: 8pt; text-align: center; vertical-align: middle; }
+  #print-sheet .none { background: #999; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

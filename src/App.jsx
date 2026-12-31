@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import Header from './components/Header.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import Card from './components/Card.jsx'
+import { PrintSheet } from './features/planner/Planner.jsx'
 import Backup from './features/backup/Backup.jsx'
 import Look from './features/look/Look.jsx'
 import Pond from './features/look/Pond.jsx'
@@ -22,6 +23,7 @@ export default function App() {
 
   return (
     <>
+      <PrintSheet />
       {pond && <Pond paused={paused} />}
       <main className="mx-auto max-w-3xl space-y-4 px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-28">
         <Header name="Sunshine🍁" />
