@@ -41,7 +41,8 @@ export function save(data) {
 
 export async function downloadBackup(data) {
   const media = {}
-  for (const { id } of data.collage) media[id] = await getMedia(id)
+  const ids = [...data.collage.map((c) => c.id), ...Object.keys(data.look.bg).map((p) => `bg-${p}`)]
+  for (const id of ids) media[id] = await getMedia(id)
   const file = { app: KEY, version: VERSION, data, media }
   const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }))
   const a = document.createElement('a')

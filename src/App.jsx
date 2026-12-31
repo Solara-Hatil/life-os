@@ -12,7 +12,7 @@ import { FOLDERS } from './folders.js'
 
 export default function App() {
   const { data, set, saveFailed } = useStore()
-  const { theme, pond, paused } = data.look
+  const { theme, pond, paused, colors } = data.look
   const folder = FOLDERS.find((f) => f[0] === data.tab)
   const tab = folder ? data.tab : 'Hub'
   const open = (t) => { set('tab', t); scrollTo(0, 0) }
@@ -20,6 +20,13 @@ export default function App() {
   useEffect(() => {
     Object.assign(document.documentElement.dataset, { theme, pond: pond ? 'on' : 'off' })
   }, [theme, pond])
+
+  useEffect(() => {
+    for (const k of ['page', 'card', 'accent', 'text']) {
+      if (colors[k]) document.documentElement.style.setProperty(`--${k}`, colors[k])
+      else document.documentElement.style.removeProperty(`--${k}`)
+    }
+  }, [colors])
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { Products, Measurements, VisionRows, SkinNotes, Inspo, Weekly } from '../life/Records.jsx'
 import { PlannerEditor } from '../planner/Planner.jsx'
 import { Breathe, ScreenBreak, Supplements, Workout, MoodMonth, Cycle } from '../life/Health.jsx'
 import { Jars, MoneyMonth } from '../life/Money.jsx'
@@ -21,6 +22,12 @@ import Todos from './Todos.jsx'
 
 // [id, name, component, folder]
 export const MODULES = [
+  ['visions', 'Vision rows', VisionRows, 'Dreams'],
+  ['inspo', 'Inspo notes', Inspo, 'Dreams'],
+  ['weekly', 'Weekly treatments and self-care', Weekly, 'Wellbeing'],
+  ['products', 'Product expiry', Products, 'Wellbeing'],
+  ['skinnotes', 'Skin notes', SkinNotes, 'Wellbeing'],
+  ['measurements', 'Weekly measurements', Measurements, 'Wellbeing'],
   ['planner', '2027 Planner', PlannerEditor, 'Planner'],
   ['breathe', 'Breathe', Breathe, 'Wellbeing'],
   ['break', 'Screen Break', ScreenBreak, 'Wellbeing'],

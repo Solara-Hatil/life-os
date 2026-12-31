@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Background } from '../features/look/Custom.jsx'
 import { useStore } from '../state/store.jsx'
 
 const periodFor = (h) => (h >= 5 && h < 12 ? 'Morning' : h >= 12 && h < 17 ? 'Day' : 'Evening')
@@ -19,6 +20,7 @@ export default function Header({ name }) {
 
   return (
     <header className="pb-4">
+      <Background period={period} mood={mood} />
       <h1 className="font-display text-3xl">Good {period.toLowerCase()}, {name}</h1>
       <div className="controls mt-3 flex flex-wrap items-center gap-2">
         <select className="pill" aria-label="Time of day" value={period}

@@ -1,3 +1,4 @@
+import { CustomLook } from './Custom.jsx'
 import Card from '../../components/Card.jsx'
 import { useStore } from '../../state/store.jsx'
 
@@ -22,6 +23,7 @@ export default function Look() {
           <button className="pill" onClick={() => set('look', { paused: !paused })}>{paused ? 'Resume pond' : 'Pause pond'}</button>
         </div>
       )}
+      <CustomLook />
     </Card>
   )
 }

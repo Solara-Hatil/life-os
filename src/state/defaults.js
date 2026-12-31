@@ -1,7 +1,7 @@
 // Every piece of saved data starts here. Later milestones add keys.
 export const defaults = {
   tab: 'Hub',
-  look: { theme: 'bordeaux', pond: false, paused: false },
+  look: { theme: 'bordeaux', pond: false, paused: false, colors: {}, bg: {} },
   header: { auto: true, period: 'Morning', mood: 'Rain' },
   habits: [
     { id: 'water', name: 'Drink water' }, { id: 'skin', name: 'Skincare' },
@@ -31,6 +31,9 @@ export const defaults = {
   supplements: [], supplementLog: {}, workouts: {}, workoutDone: {},
   walking: {}, walkGoal: '', cycle: [],
   planner: { quarters: {}, months: {}, goals: {}, reflections: {} },
+  products: [], measurements: [], visions: [], skinNotes: '', inspo: '',
+  weekly: { treatments: [{ id: 't1', text: 'Hair mask' }], selfcare: [{ id: 's1', text: 'One quiet hour' }] },
+  weeklyLog: {},
   hidden: {}, // module id -> true when switched off
   pixels: {}, pours: {}, sleep: {}, movement: {}, careLog: {},
   care: {
