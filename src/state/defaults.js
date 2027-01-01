@@ -36,6 +36,7 @@ export const defaults = {
   weeklyLog: {},
   goals: [], moves: {}, mornings: {}, lightDays: {}, wins: {}, checkins: {}, gcalClientId: '',
   weekTop: {}, thirty: { start: '', tasks: [], log: {} }, resets: { picked: [], done: {}, running: null },
+  plants: [],
   hidden: {}, // module id -> true when switched off
   pixels: {}, pours: {}, sleep: {}, movement: {}, careLog: {},
   care: {

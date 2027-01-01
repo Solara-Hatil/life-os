@@ -48,13 +48,13 @@ export function PrintSheet() {
       </section>
       <section>
         <h2>Month by month</h2>
-        <table><tbody>{MONTHS.map((m, i) => <tr key={m} style={{ height: '20mm' }}><th style={{ width: '28mm' }}>{m}</th><td>{months[i]}</td></tr>)}</tbody></table>
+        <table><tbody>{MONTHS.map((m, i) => <tr key={m} style={{ height: '20mm' }}><th style={{ width: '28mm' }}>{m}</th><td><div className="clip">{months[i]}</div></td></tr>)}</tbody></table>
       </section>
       <section>
         <h2>Annual goals and action steps</h2>
         <table>
           <thead><tr><th style={{ width: '32%' }}>Goal</th><th>Action steps</th><th style={{ width: '18%' }}>By when</th></tr></thead>
-          <tbody>{Array.from({ length: ROWS }, (_, i) => <tr key={i} style={{ height: '22mm' }}><td>{goals[`${i}goal`]}</td><td>{goals[`${i}steps`]}</td><td>{goals[`${i}by`]}</td></tr>)}</tbody>
+          <tbody>{Array.from({ length: ROWS }, (_, i) => <tr key={i} style={{ height: '22mm' }}>{['goal', 'steps', 'by'].map((k) => <td key={k}><div className="clip">{goals[`${i}${k}`]}</div></td>)}</tr>)}</tbody>
         </table>
       </section>
       <section>

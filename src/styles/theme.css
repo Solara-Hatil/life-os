@@ -117,3 +117,7 @@ progress { appearance: none; height: 8px; border: 0; border-radius: 99px; overfl
 progress::-webkit-progress-bar { background: var(--line); }
 progress::-webkit-progress-value { background: var(--gold); border-radius: 99px; }
 progress::-moz-progress-bar { background: var(--gold); }
+
+main { overflow-wrap: anywhere; }
+main section, main details { min-width: 0; }
+#print-sheet .clip { max-height: 15mm; overflow: hidden; white-space: pre-wrap; line-height: 1.3; }

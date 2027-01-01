@@ -6,6 +6,7 @@ import Backup from './features/backup/Backup.jsx'
 import Look, { ThemeStrip, PondShowcase } from './features/look/Look.jsx'
 import Pond from './features/look/Pond.jsx'
 import Showcase from './features/hub/Showcase.jsx'
+import FeatureIndex from './features/phase3/FeatureIndex.jsx'
 import Folders from './features/hub/Folders.jsx'
 import { PrintSheet } from './features/planner/Planner.jsx'
 import { Modules, Toggles } from './features/dashboard/Dashboard.jsx'
@@ -65,6 +66,7 @@ export default function App() {
             <Showcase onOpen={open} />
             <PondShowcase />
             <Folders onOpen={open} />
+            <FeatureIndex />
             <Look />
             <Toggles />
           </>

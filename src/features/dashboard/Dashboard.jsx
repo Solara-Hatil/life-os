@@ -1,12 +1,14 @@
+import { Supplements as Supplements3, HomeCare as HomeCare3 } from '../phase3/Home3.jsx'
+import { Sunday as Sunday3, History } from '../phase3/CheckIn.jsx'
 import Movie from '../phase2/Movie.jsx'
 import { asDrawer, Learning, Shelf, Jar } from '../phase2/Drawers.jsx'
 import { WeekSpread, Bloom as Bloom2, Challenges as Challenges2, Thirty, Resets } from '../phase2/Habits2.jsx'
-import { YearHero, Goals, DayMap, Moves, Evening, Sunday } from '../journey/Journey2.jsx'
+import { YearHero, Goals, DayMap, Moves, Evening } from '../journey/Journey2.jsx'
 import { Products, Measurements, VisionRows, SkinNotes, Inspo, Weekly } from '../life/Records.jsx'
 import { PlannerEditor } from '../planner/Planner.jsx'
-import { Breathe, ScreenBreak, Supplements, Workout, MoodMonth, Cycle } from '../life/Health.jsx'
+import { Breathe, ScreenBreak, Workout, MoodMonth, Cycle } from '../life/Health.jsx'
 import { Jars, MoneyMonth } from '../life/Money.jsx'
-import { Meals, HomeCare, Spaces } from '../life/Home.jsx'
+import { Meals, Spaces } from '../life/Home.jsx'
 import { Badges } from '../vision/Library.jsx'
 import Collage from '../vision/Collage.jsx'
 import { Bingo, Scenes, Trips } from '../vision/Boards.jsx'
@@ -36,7 +38,8 @@ export const MODULES = [
   ['goals', 'Big goals', Goals, 'Journey'],
   ['moves', 'Today’s moves', Moves, 'Journey'],
   ['evening', 'Evening check-out', Evening, 'Journey'],
-  ['sunday', 'Sunday check-in', Sunday, 'Check-in'],
+  ['sunday', 'Sunday check-in', Sunday3, 'Check-in'],
+  ['history', 'Wins jar and history', History, 'Check-in'],
   ['visions', 'Vision rows', VisionRows, 'Dreams'],
   ['inspo', 'Inspo notes', Inspo, 'Dreams'],
   ['weekly', 'Weekly treatments and self-care', Weekly, 'Wellbeing'],
@@ -46,14 +49,14 @@ export const MODULES = [
   ['planner', '2027 Planner', PlannerEditor, 'Planner'],
   ['breathe', 'Breathe', Breathe, 'Wellbeing'],
   ['break', 'Screen Break', ScreenBreak, 'Wellbeing'],
-  ['supplements', 'Supplements', Supplements, 'Wellbeing'],
+  ['supplements', 'My supplements', Supplements3, 'Wellbeing'],
   ['workout', 'Workout Week', Workout, 'Wellbeing'],
   ['cycle', 'Cycle Rhythm', Cycle, 'Wellbeing'],
   ['mood', 'Mood Month', MoodMonth, 'Mind'],
   ['money', 'Money Month', MoneyMonth, 'Money'],
   ['jars', 'Savings Jars', Jars, 'Money'],
   ['meals', 'Meal Plan', Meals, 'Life'],
-  ['home', 'Home Care', HomeCare, 'Life'],
+  ['home', 'Home care', HomeCare3, 'Life'],
   ['spaces', 'My Spaces', Spaces, 'Life'],
   ['badges', 'Badges and streak', Badges, 'Journey'],
   ['learning', 'My learning', LearningDrawer, 'Library'],
