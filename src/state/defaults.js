@@ -35,6 +35,7 @@ export const defaults = {
   weekly: { treatments: [{ id: 't1', text: 'Hair mask' }], selfcare: [{ id: 's1', text: 'One quiet hour' }] },
   weeklyLog: {},
   goals: [], moves: {}, mornings: {}, lightDays: {}, wins: {}, checkins: {}, gcalClientId: '',
+  weekTop: {}, thirty: { start: '', tasks: [], log: {} }, resets: { picked: [], done: {}, running: null },
   hidden: {}, // module id -> true when switched off
   pixels: {}, pours: {}, sleep: {}, movement: {}, careLog: {},
   care: {

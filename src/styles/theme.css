@@ -99,3 +99,21 @@ body { background: var(--page); color: var(--text); font-family: var(--font-sans
 section.bg-accent .headline { margin: 4px 0; }
 .day-started { background: color-mix(in srgb, var(--gold) 40%, transparent); }
 .day-dot:not(.bg-accent, .day-started) { background: color-mix(in srgb, var(--text) 18%, transparent); }
+
+.film { display: flex; gap: 8px; overflow-x: auto; padding: 14px 8px; border-radius: 12px; background: #171012; color: #F8ECE8; scroll-snap-type: x mandatory; }
+.film .frame { flex: 0 0 128px; scroll-snap-align: start; padding: 10px 4px; background: repeating-linear-gradient(90deg, #f8ece8 0 7px, transparent 7px 14px) top / 100% 5px no-repeat, repeating-linear-gradient(90deg, #f8ece8 0 7px, transparent 7px 14px) bottom / 100% 5px no-repeat; }
+dialog { color: var(--text); background: var(--page); border: 1px solid var(--line); }
+dialog::backdrop { background: #000a; }
+.sheet { margin: auto auto 0; width: min(100%, 42rem); max-width: 100%; max-height: 88dvh; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 16px 16px calc(env(safe-area-inset-bottom) + 24px); }
+.player { margin: auto; width: min(94vw, 40rem); border-radius: 20px; padding: 12px; }
+.fade { animation: fade .8s ease; }
+@keyframes fade { from { opacity: 0; } }
+.spine { flex: 0 0 30px; writing-mode: vertical-rl; overflow: hidden; white-space: nowrap; font-size: 11px; padding: 6px 0; border-radius: 4px 4px 0 0; background: var(--accent); color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+/* inputs wrap onto a new line instead of being squashed */
+form.flex-wrap .field:not(.\!w-20, .\!w-24), .flex-wrap > input.field[placeholder="Public Pinterest board link"] { min-width: 9rem; }
+.flex-wrap > input.field[placeholder="Public Pinterest board link"] { flex-basis: 100%; }
+progress { appearance: none; height: 8px; border: 0; border-radius: 99px; overflow: hidden; background: var(--line); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--gold); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--gold); }

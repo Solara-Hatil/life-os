@@ -23,7 +23,7 @@ export function Badges() {
     ['First step', streak >= 1 || Object.values(data.habitLog).some((d) => Object.values(d).some(Boolean))],
     ['7-day streak', streak >= 7], ['30-day streak', streak >= 30],
     ['Hydrated', Object.values(data.water).some((n) => n >= 8)],
-    ['Challenge complete', data.challenges.some((c) => c.done.length >= 30)],
+    ['Challenge complete', data.challenges.some((c) => c.done.length + (c.days?.length ?? 0) >= (c.length ?? 30))],
     ['5 books read', data.books.filter((b) => b.status === 'Finished').length >= 5],
     ['10 good moments', data.moments.length >= 10],
     ['30 CE hours', data.ceHours >= 30],

@@ -1,10 +1,13 @@
+import Movie from '../phase2/Movie.jsx'
+import { asDrawer, Learning, Shelf, Jar } from '../phase2/Drawers.jsx'
+import { WeekSpread, Bloom as Bloom2, Challenges as Challenges2, Thirty, Resets } from '../phase2/Habits2.jsx'
 import { YearHero, Goals, DayMap, Moves, Evening, Sunday } from '../journey/Journey2.jsx'
 import { Products, Measurements, VisionRows, SkinNotes, Inspo, Weekly } from '../life/Records.jsx'
 import { PlannerEditor } from '../planner/Planner.jsx'
 import { Breathe, ScreenBreak, Supplements, Workout, MoodMonth, Cycle } from '../life/Health.jsx'
 import { Jars, MoneyMonth } from '../life/Money.jsx'
 import { Meals, HomeCare, Spaces } from '../life/Home.jsx'
-import { Badges, Learning, Shelf, Moments } from '../vision/Library.jsx'
+import { Badges } from '../vision/Library.jsx'
 import Collage from '../vision/Collage.jsx'
 import { Bingo, Scenes, Trips } from '../vision/Boards.jsx'
 import { Letters, Journal, Affirmations, Countdowns } from '../reflect/Mind.jsx'
@@ -13,16 +16,23 @@ import { Cover, Balance } from '../year/Journey.jsx'
 import { NextMove, TopThree, Calendar } from '../year/Planning.jsx'
 import { useStore } from '../../state/store.jsx'
 import Habits from './Habits.jsx'
-import { Bloom, Month } from './HabitViews.jsx'
+import { Month } from './HabitViews.jsx'
 import Pixels from './Pixels.jsx'
 import Care from './Care.jsx'
-import Challenges from './Challenges.jsx'
 import Daily from './Daily.jsx'
 import Focus from './Focus.jsx'
 import Todos from './Todos.jsx'
 
+const LearningDrawer = asDrawer(Learning, 'My learning', 'Courses and skills, part by part')
+const ShelfDrawer = asDrawer(Shelf, 'My reading shelf', 'Pages read and finished books')
+const JarDrawer = asDrawer(Jar, 'Moments and wins jar', 'Keep the good things')
+
 // [id, name, component, folder]
 export const MODULES = [
+  ['movie', 'The movie of you', Movie, 'Dreams'],
+  ['week', 'Week spread', WeekSpread, 'Habits'],
+  ['thirty', '30-day challenge', Thirty, 'Habits'],
+  ['resets', 'Calm resets', Resets, 'Habits'],
   ['goals', 'Big goals', Goals, 'Journey'],
   ['moves', 'Today’s moves', Moves, 'Journey'],
   ['evening', 'Evening check-out', Evening, 'Journey'],
@@ -46,9 +56,9 @@ export const MODULES = [
   ['home', 'Home Care', HomeCare, 'Life'],
   ['spaces', 'My Spaces', Spaces, 'Life'],
   ['badges', 'Badges and streak', Badges, 'Journey'],
-  ['learning', 'My Learning', Learning, 'Library'],
-  ['shelf', 'Reading Shelf', Shelf, 'Library'],
-  ['moments', 'Moments Jar', Moments, 'Mind'],
+  ['learning', 'My learning', LearningDrawer, 'Library'],
+  ['shelf', 'Reading shelf', ShelfDrawer, 'Library'],
+  ['moments', 'Moments and wins jar', JarDrawer, ['Mind', 'Library']],
   ['collage', 'Vision collage', Collage, 'Dreams'],
   ['bingo', 'Year Bingo', Bingo, 'Dreams'],
   ['scenes', 'Living Scenes', Scenes, 'Dreams'],
@@ -66,14 +76,14 @@ export const MODULES = [
   ['top3', 'Top Three', TopThree, 'Planner'],
   ['calendar', 'Calendar', Calendar, ['Planner', 'Journey']],
   ['habits', 'Habit Tracker', Habits, 'Habits'],
-  ['bloom', 'Habit Bloom', Bloom, 'Habits'],
+  ['bloom', 'Habit bloom', Bloom2, 'Habits'],
   ['daily', 'Daily Tracker', Daily, ['Wellbeing', 'Journey']],
   ['focus', 'Focus Timer', Focus, ['Planner', 'Journey']],
   ['todos', 'Routine and To-Do', Todos, 'Planner'],
   ['month', 'Habit Month', Month, 'Habits'],
   ['pixels', 'Year in Pixels', Pixels, 'Habits'],
   ['care', 'Care Routines', Care, 'Wellbeing'],
-  ['challenges', 'Challenges', Challenges, 'Habits'],
+  ['challenges', 'Challenges', Challenges2, 'Habits'],
 ]
 
 const JOURNEY = ['cover', 'glance', 'next', 'balance', 'days', 'calendar', 'daily', 'focus', 'goals', 'moves', 'evening', 'letters']
