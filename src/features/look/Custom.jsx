@@ -5,6 +5,7 @@ import { getMedia, putMedia, deleteMedia, prepareImage } from '../../state/media
 const BASE = {
   bordeaux: ['#f7f4f2', '#fffdfc', '#4a1120', '#24141a'],
   pink: ['#fbf0f1', '#fffafa', '#9b2d50', '#3a1520'],
+  koi: ['#e6f1ee', '#fbfefd', '#14534f', '#102b2a'],
   ice: ['#f1f5f9', '#fdfeff', '#2f4f73', '#152536'],
 }
 const KEYS = [['page', 'Page'], ['card', 'Cards'], ['accent', 'Accent'], ['text', 'Text']]

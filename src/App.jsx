@@ -23,14 +23,15 @@ const textOn = (hex) => {
 export default function App() {
   const { data, set, saveFailed } = useStore()
   const today = useToday()
-  const { theme, pond, paused, colors } = data.look
+  const { theme, paused, colors, sleek } = data.look
+  const pond = data.look.pond || theme === 'koi'
   const folder = FOLDERS.find((f) => f[0] === data.tab)
   const tab = folder ? data.tab : 'Hub'
   const open = (t) => { set('tab', t); scrollTo(0, 0) }
 
   useEffect(() => {
-    Object.assign(document.documentElement.dataset, { theme, pond: pond ? 'on' : 'off' })
-  }, [theme, pond])
+    Object.assign(document.documentElement.dataset, { theme, pond: pond ? 'on' : 'off', sleek: sleek ? 'on' : 'off' })
+  }, [theme, pond, sleek])
 
   useEffect(() => {
     const root = document.documentElement.style

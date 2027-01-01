@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { cached, fetchEvents, forget, preload } from '../journey/gcal.js'
 import Card from '../../components/Card.jsx'
 import { useStore } from '../../state/store.jsx'
 import { useToday, dayKey, weekOf } from '../../state/dates.js'
@@ -51,6 +52,16 @@ export function Calendar() {
   const [view, setView] = useState('Month')
   const [day, setDay] = useState(today)
   const date = toDate(day)
+  const [events, setEvents] = useState(cached)
+  const [status, setStatus] = useState('')
+  const id = data.gcalClientId.trim()
+  useEffect(() => { if (id) preload() }, [id])
+  async function refresh() {
+    setStatus('Refreshing…')
+    const from = new Date(date.getFullYear(), date.getMonth() - 1, 20)
+    const to = new Date(date.getFullYear(), date.getMonth() + 2, 10)
+    try { setEvents(await fetchEvents(id, from, to)); setStatus('Google Calendar updated.') } catch (e) { setStatus(e.message) }
+  }
   const y = date.getFullYear(), m = date.getMonth()
   const cells = view === 'Week' ? weekOf(day) : [
     ...Array(new Date(y, m, 1).getDay()).fill(null),
@@ -71,9 +82,19 @@ export function Calendar() {
           <button key={k} aria-label={k} aria-pressed={k === day} onClick={() => setDay(k)}
             className={`h-10 rounded-lg border border-line text-sm ${k === day ? 'bg-accent' : ''} ${k === today ? 'font-bold underline' : ''}`}>
             {toDate(k).getDate()}{data.notes[k] ? ' •' : ''}
+            {events[k] && <small className="block truncate px-0.5 text-[9px] leading-none">{events[k].length === 1 ? events[k][0] : `${events[k].length} events`}</small>}
           </button>
         ) : <span key={`blank${i}`} />)}
       </div>
+      {events[day] && <ul className="mt-3 text-sm">{events[day].map((e, i) => <li key={i} className="border-l-4 pl-2 mb-1" style={{ borderColor: 'var(--gold)' }}>{e}</li>)}</ul>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button className="pill !bg-accent disabled:opacity-40" disabled={!id} onClick={refresh}>Refresh Google Calendar</button>
+        <button className="pill" onClick={() => { forget(); setEvents({}); setStatus('Google events removed from this device.') }}>Disconnect</button>
+      </div>
+      <p role="status" className="text-sm">{status}</p>
+      <details className="text-sm"><summary className="cursor-pointer">Google setup</summary>
+        <label className="block">OAuth Client ID<input className="field w-full" value={data.gcalClientId} placeholder="…apps.googleusercontent.com" onChange={(e) => set('gcalClientId', e.target.value)} /></label>
+      </details>
       <label className="mt-3 block text-sm">Notes for {day}
         <textarea className="field mt-1 w-full py-2" rows="3" value={data.notes[day] ?? ''} onChange={(e) => set('notes', { [day]: e.target.value })} />
       </label>

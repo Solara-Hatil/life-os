@@ -1,7 +1,7 @@
 // Every piece of saved data starts here. Later milestones add keys.
 export const defaults = {
   tab: 'Hub',
-  look: { theme: 'bordeaux', pond: false, paused: false, colors: {}, bg: {} },
+  look: { theme: 'bordeaux', pond: false, paused: false, colors: {}, bg: {}, sleek: false },
   header: { auto: true, period: 'Morning', mood: 'Rain' },
   habits: [
     { id: 'water', name: 'Drink water' }, { id: 'skin', name: 'Skincare' },
@@ -34,6 +34,7 @@ export const defaults = {
   products: [], measurements: [], visions: [], skinNotes: '', inspo: '',
   weekly: { treatments: [{ id: 't1', text: 'Hair mask' }], selfcare: [{ id: 's1', text: 'One quiet hour' }] },
   weeklyLog: {},
+  goals: [], moves: {}, mornings: {}, lightDays: {}, wins: {}, checkins: {}, gcalClientId: '',
   hidden: {}, // module id -> true when switched off
   pixels: {}, pours: {}, sleep: {}, movement: {}, careLog: {},
   care: {

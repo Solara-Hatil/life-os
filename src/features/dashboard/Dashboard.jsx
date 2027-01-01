@@ -1,3 +1,4 @@
+import { YearHero, Goals, DayMap, Moves, Evening, Sunday } from '../journey/Journey2.jsx'
 import { Products, Measurements, VisionRows, SkinNotes, Inspo, Weekly } from '../life/Records.jsx'
 import { PlannerEditor } from '../planner/Planner.jsx'
 import { Breathe, ScreenBreak, Supplements, Workout, MoodMonth, Cycle } from '../life/Health.jsx'
@@ -8,7 +9,7 @@ import Collage from '../vision/Collage.jsx'
 import { Bingo, Scenes, Trips } from '../vision/Boards.jsx'
 import { Letters, Journal, Affirmations, Countdowns } from '../reflect/Mind.jsx'
 import YearSetup from '../reflect/YearSetup.jsx'
-import { Cover, Glance, Balance, Tracker365 } from '../year/Journey.jsx'
+import { Cover, Balance } from '../year/Journey.jsx'
 import { NextMove, TopThree, Calendar } from '../year/Planning.jsx'
 import { useStore } from '../../state/store.jsx'
 import Habits from './Habits.jsx'
@@ -22,6 +23,10 @@ import Todos from './Todos.jsx'
 
 // [id, name, component, folder]
 export const MODULES = [
+  ['goals', 'Big goals', Goals, 'Journey'],
+  ['moves', 'Today’s moves', Moves, 'Journey'],
+  ['evening', 'Evening check-out', Evening, 'Journey'],
+  ['sunday', 'Sunday check-in', Sunday, 'Check-in'],
   ['visions', 'Vision rows', VisionRows, 'Dreams'],
   ['inspo', 'Inspo notes', Inspo, 'Dreams'],
   ['weekly', 'Weekly treatments and self-care', Weekly, 'Wellbeing'],
@@ -51,19 +56,19 @@ export const MODULES = [
   ['setup', 'Year Setup interview', YearSetup, 'Check-in'],
   ['affirm', 'Affirmations', Affirmations, 'Mind'],
   ['journal', 'Journal', Journal, 'Mind'],
-  ['letters', 'Future letters', Letters, 'Mind'],
+  ['letters', 'Future letters', Letters, ['Mind', 'Journey']],
   ['countdowns', 'Countdowns', Countdowns, 'Planner'],
   ['cover', 'Year Cover', Cover, 'Journey'],
-  ['glance', 'Year at a glance', Glance, 'Journey'],
+  ['glance', 'Year at a glance', YearHero, 'Journey'],
   ['balance', 'Flower of Life', Balance, 'Journey'],
-  ['days', '365-day tracker', Tracker365, 'Journey'],
-  ['next', 'Next Move', NextMove, 'Planner'],
+  ['days', '365-day map', DayMap, 'Journey'],
+  ['next', 'Next Move', NextMove, ['Planner', 'Journey']],
   ['top3', 'Top Three', TopThree, 'Planner'],
-  ['calendar', 'Calendar', Calendar, 'Planner'],
+  ['calendar', 'Calendar', Calendar, ['Planner', 'Journey']],
   ['habits', 'Habit Tracker', Habits, 'Habits'],
   ['bloom', 'Habit Bloom', Bloom, 'Habits'],
-  ['daily', 'Daily Tracker', Daily, 'Wellbeing'],
-  ['focus', 'Focus Timer', Focus, 'Planner'],
+  ['daily', 'Daily Tracker', Daily, ['Wellbeing', 'Journey']],
+  ['focus', 'Focus Timer', Focus, ['Planner', 'Journey']],
   ['todos', 'Routine and To-Do', Todos, 'Planner'],
   ['month', 'Habit Month', Month, 'Habits'],
   ['pixels', 'Year in Pixels', Pixels, 'Habits'],
@@ -71,9 +76,13 @@ export const MODULES = [
   ['challenges', 'Challenges', Challenges, 'Habits'],
 ]
 
+const JOURNEY = ['cover', 'glance', 'next', 'balance', 'days', 'calendar', 'daily', 'focus', 'goals', 'moves', 'evening', 'letters']
+const rank = (id) => (JOURNEY.indexOf(id) + 1) || 99
+
 export function Modules({ folder }) {
   const { data } = useStore()
-  const list = MODULES.filter((m) => m[3] === folder && !data.hidden[m[0]])
+  const list = MODULES.filter((m) => [].concat(m[3]).includes(folder) && !data.hidden[m[0]])
+  if (folder === 'Journey') list.sort((a, b) => rank(a[0]) - rank(b[0]))
   if (!list.length) return <p className="rounded-3xl border border-line bg-card p-5">All modules here are switched off. Turn them on from the Hub.</p>
   return list.map(([id, , Module]) => <Module key={id} />)
 }

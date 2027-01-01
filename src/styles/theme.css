@@ -92,3 +92,10 @@ body { background: var(--page); color: var(--text); font-family: var(--font-sans
 .skin-leopard { background: radial-gradient(circle, #a8713d 0 3px, #2b1a12 4px 6px, transparent 7px) 0 0 / 22px 20px, radial-gradient(circle, #2b1a12 0 3px, transparent 4px) 11px 9px / 25px 23px, #c99a62; }
 .skin-cow { background: radial-gradient(ellipse 22px 15px at 25% 30%, #231c1b 96%, transparent), radial-gradient(ellipse 17px 24px at 76% 60%, #231c1b 96%, transparent), radial-gradient(ellipse 20px 12px at 36% 90%, #231c1b 96%, transparent), #f3eee8; }
 .skin-dots { background: radial-gradient(circle, #f3eee8 0 2px, transparent 3px) 0 0 / 16px 16px, #4a2c24; }
+
+:root[data-theme="koi"] { --page: #E6F1EE; --card: #FBFEFD; --accent: #14534F; --text: #102B2A; --line: #14534F33; --gold: #C4602F; --stripe: #14534F12; }
+:root[data-sleek="on"] body { background-image: radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 40%), radial-gradient(circle at 90% 70%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 45%); background-attachment: fixed; background-repeat: no-repeat; }
+:root[data-sleek="on"] section.bg-card, :root[data-sleek="on"] details.bg-card { background: color-mix(in srgb, var(--card) 55%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: #ffffffaa; box-shadow: 0 8px 28px #0000001a; }
+section.bg-accent .headline { margin: 4px 0; }
+.day-started { background: color-mix(in srgb, var(--gold) 40%, transparent); }
+.day-dot:not(.bg-accent, .day-started) { background: color-mix(in srgb, var(--text) 18%, transparent); }
