@@ -2,12 +2,14 @@
 
 /* Change these and the whole app follows */
 :root {
-  --page: #140A0D;
-  --card: #2A0F18;
-  --accent: #8E2042;
-  --text: #F5E9DD;
-  --line: #C9917F55;
-  --gold: #C9917F;
+  --page: #F7F4F2;
+  --card: #FFFDFC;
+  --accent: #4A1120;
+  --on-accent: #ffffff;
+  --text: #24141A;
+  --line: #4A11202B;
+  --gold: #9C4A60;
+  --stripe: #4A11200A;
   --tint: transparent;
 }
 @theme inline {
@@ -19,7 +21,7 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
 }
-body { background: var(--page); color: var(--text); font-family: var(--font-sans); color-scheme: dark; min-height: 100vh; background-image: linear-gradient(var(--tint), transparent 60vh); background-repeat: no-repeat; }
+body { background: var(--page); color: var(--text); font-family: var(--font-sans); color-scheme: light; min-height: 100vh; background-image: linear-gradient(var(--tint), transparent 60vh); background-repeat: no-repeat; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .pill { min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 0 14px; font-size: 14px; white-space: nowrap; }
 .field { min-width: 0; flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); padding: 0 12px; font-size: 16px; }
@@ -27,15 +29,12 @@ body { background: var(--page); color: var(--text); font-family: var(--font-sans
 .no-bar { scrollbar-width: none; }
 @media print { nav, header .controls { display: none !important; } }
 
-:root[data-theme="pink"] { --page: #FBEDEF; --card: #FFF9F9; --accent: #F2B8C6; --text: #3A1520; --line: #A8536A55; --gold: #A8536A; }
-:root[data-theme="ice"] { --page: #EAF4F9; --card: #FAFDFF; --accent: #B7DCEC; --text: #12303F; --line: #3F7C9855; --gold: #3F7C98; }
-:root[data-theme="pink"] body, :root[data-theme="ice"] body { color-scheme: light; }
+:root[data-theme="pink"] { --page: #FBF0F1; --card: #FFFAFA; --accent: #9B2D50; --text: #3A1520; --line: #9B2D5033; --gold: #B4516F; --stripe: #D8708A14; }
+:root[data-theme="ice"] { --page: #F1F5F9; --card: #FDFEFF; --accent: #2F4F73; --text: #152536; --line: #2F4F732E; --gold: #4C6F96; --stripe: #4C6F9614; }
 :root[data-period="Morning"] { --tint: #F2A98333; }
 :root[data-period="Day"] { --tint: #F5E3A52E; }
 :root[data-period="Evening"] { --tint: #6B5BB53D; }
 :root[data-pond="on"] .bg-card { background: color-mix(in srgb, var(--card) 86%, transparent); }
-.folder { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 4px 18px 18px 18px; }
-.folder::before { content: ""; position: absolute; left: -1px; bottom: 100%; width: 45%; height: 12px; background: var(--accent); border-radius: 10px 10px 0 0; }
 @media print { :root, :root[data-theme] { --page: #fff !important; --card: #fff !important; --text: #000 !important; --tint: transparent; } }
 
 .scene { position: relative; overflow: hidden; margin-bottom: 12px; padding: 48px 16px; text-align: center; border-radius: 18px; color: #F5E9DD; }
@@ -68,8 +67,28 @@ body { background: var(--page); color: var(--text); font-family: var(--font-sans
 }
 
 .mood { position: fixed; inset: 0; z-index: -5; pointer-events: none; }
-.mood-rain { background: repeating-linear-gradient(105deg, transparent 0 46px, #9FC4D41F 46px 47px); animation: rain 1.2s linear infinite; inset: -80px 0 0; }
+.mood-rain { background: repeating-linear-gradient(105deg, transparent 0 46px, #4C6F9629 46px 47px); animation: rain 1.2s linear infinite; inset: -80px 0 0; }
 .mood-candlelight { background: radial-gradient(circle at 50% 100%, #FFB34733, transparent 60%); animation: glow 3s ease-in-out infinite alternate; }
 .mood-cafe { background: linear-gradient(#8A5A3326, #8A5A3326); }
 @keyframes rain { from { translate: 0 0; } to { translate: -21px 78px; } }
 @media (prefers-reduced-motion: reduce) { .mood { animation: none !important; } }
+
+.bg-accent, .\!bg-accent { color: var(--on-accent); }
+.text-accent-ink { color: var(--accent); }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; opacity: .65; }
+.headline { font: 700 clamp(1.9rem, 8vw, 2.8rem)/1.1 var(--font-display); text-wrap: balance; margin: 8px 0; }
+.marked { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 35%, transparent) 62%); }
+.subtitle { opacity: .75; }
+.lead { margin-top: 20px; font: italic 500 1.25rem var(--font-display); color: var(--gold); }
+.stripes { margin-inline: -16px; padding: 28px 16px; border-block: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--stripe) 0 22px, transparent 22px 44px); }
+@media (min-width: 768px) { .stripes { border: 1px solid var(--line); border-radius: 24px; margin-inline: 0; } }
+.device { border: 7px solid #1d1216; border-radius: 16px; background: linear-gradient(160deg, #2a1016, #4A1120); color: #F8ECE8; overflow: hidden; }
+.phone { border-radius: 20px; box-shadow: 0 10px 30px #0005; }
+.water { position: relative; height: 270px; margin-top: 16px; overflow: hidden; border-radius: 24px; background: radial-gradient(circle at 12% 18%, #5E8F5C 0 24px, transparent 25px), radial-gradient(circle at 90% 30%, #6C9C62 0 30px, transparent 31px), linear-gradient(150deg, #2E6A68, #143F45); touch-action: pan-y; }
+.folder { position: relative; display: block; width: 100%; max-width: 110px; aspect-ratio: 5/4; margin: 0 auto; border-radius: 3px 10px 10px 10px; box-shadow: inset 0 6px 0 #ffffff2e, 0 6px 14px #24141a2e; }
+.folder::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 45%; height: 9px; border-radius: 8px 8px 0 0; background: var(--accent); }
+.skin-croc { background: radial-gradient(ellipse, #6a1b2e 55%, #3d0c18 72%) 0 0 / 17px 12px; }
+.skin-zebra { background: repeating-radial-gradient(ellipse at 0 100%, #241a18 0 7px, #efe6da 8px 13px, #241a18 14px 19px); }
+.skin-leopard { background: radial-gradient(circle, #a8713d 0 3px, #2b1a12 4px 6px, transparent 7px) 0 0 / 22px 20px, radial-gradient(circle, #2b1a12 0 3px, transparent 4px) 11px 9px / 25px 23px, #c99a62; }
+.skin-cow { background: radial-gradient(ellipse 22px 15px at 25% 30%, #231c1b 96%, transparent), radial-gradient(ellipse 17px 24px at 76% 60%, #231c1b 96%, transparent), radial-gradient(ellipse 20px 12px at 36% 90%, #231c1b 96%, transparent), #f3eee8; }
+.skin-dots { background: radial-gradient(circle, #f3eee8 0 2px, transparent 3px) 0 0 / 16px 16px, #4a2c24; }

@@ -3,9 +3,9 @@ import { useStore } from '../../state/store.jsx'
 import { getMedia, putMedia, deleteMedia, prepareImage } from '../../state/media.js'
 
 const BASE = {
-  bordeaux: ['#140a0d', '#2a0f18', '#8e2042', '#f5e9dd'],
-  pink: ['#fbedef', '#fff9f9', '#f2b8c6', '#3a1520'],
-  ice: ['#eaf4f9', '#fafdff', '#b7dcec', '#12303f'],
+  bordeaux: ['#f7f4f2', '#fffdfc', '#4a1120', '#24141a'],
+  pink: ['#fbf0f1', '#fffafa', '#9b2d50', '#3a1520'],
+  ice: ['#f1f5f9', '#fdfeff', '#2f4f73', '#152536'],
 }
 const KEYS = [['page', 'Page'], ['card', 'Cards'], ['accent', 'Accent'], ['text', 'Text']]
 

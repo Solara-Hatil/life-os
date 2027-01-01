@@ -3,7 +3,7 @@ import Card from '../../components/Card.jsx'
 import { useStore } from '../../state/store.jsx'
 import { getMedia, putMedia, deleteMedia, prepareImage } from '../../state/media.js'
 
-function Photo({ id }) {
+export function Photo({ id }) {
   const [src, setSrc] = useState(null)
   useEffect(() => { getMedia(id).then(setSrc).catch(() => {}) }, [id])
   return src ? <img src={src} alt="Vision" className="h-full w-full rounded-xl object-cover" /> : <div className="h-full rounded-xl border border-line" />

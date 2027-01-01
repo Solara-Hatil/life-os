@@ -2,16 +2,27 @@ import { useEffect } from 'react'
 import Header from './components/Header.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import Card from './components/Card.jsx'
-import { PrintSheet } from './features/planner/Planner.jsx'
 import Backup from './features/backup/Backup.jsx'
-import Look from './features/look/Look.jsx'
+import Look, { ThemeStrip, PondShowcase } from './features/look/Look.jsx'
 import Pond from './features/look/Pond.jsx'
+import Showcase from './features/hub/Showcase.jsx'
+import Folders from './features/hub/Folders.jsx'
+import { PrintSheet } from './features/planner/Planner.jsx'
 import { Modules, Toggles } from './features/dashboard/Dashboard.jsx'
 import { useStore } from './state/store.jsx'
+import { useToday } from './state/dates.js'
+import { downloadBackup } from './state/storage.js'
 import { FOLDERS } from './folders.js'
+
+// White or dark text, whichever reads better on a custom accent
+const textOn = (hex) => {
+  const n = parseInt(hex.slice(1), 16)
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 150 ? '#24141a' : '#ffffff'
+}
 
 export default function App() {
   const { data, set, saveFailed } = useStore()
+  const today = useToday()
   const { theme, pond, paused, colors } = data.look
   const folder = FOLDERS.find((f) => f[0] === data.tab)
   const tab = folder ? data.tab : 'Hub'
@@ -22,33 +33,44 @@ export default function App() {
   }, [theme, pond])
 
   useEffect(() => {
+    const root = document.documentElement.style
     for (const k of ['page', 'card', 'accent', 'text']) {
-      if (colors[k]) document.documentElement.style.setProperty(`--${k}`, colors[k])
-      else document.documentElement.style.removeProperty(`--${k}`)
+      if (colors[k]) root.setProperty(`--${k}`, colors[k])
+      else root.removeProperty(`--${k}`)
     }
+    if (colors.accent) root.setProperty('--on-accent', textOn(colors.accent))
+    else root.removeProperty('--on-accent')
   }, [colors])
 
   return (
     <>
       <PrintSheet />
       {pond && <Pond paused={paused} />}
-      <main className="mx-auto max-w-3xl space-y-4 px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-28">
+      <div className="sticky top-0 z-20 border-b border-line bg-page px-4 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)]">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <b className="font-display text-lg text-accent-ink">Vision &amp; Growth</b>
+            <span className="text-xs opacity-70">{new Date(`${today}T12:00`).toLocaleDateString('en', { day: 'numeric', month: 'short' })}</span>
+            <button className="pill !bg-accent" onClick={() => downloadBackup(data).catch(() => alert('Backup failed: couldn’t read your photos.'))}>Back up</button>
+          </div>
+          <ThemeStrip />
+        </div>
+      </div>
+      <main className="mx-auto max-w-3xl space-y-6 px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+7rem)]">
         <Header name="Sunshine🍁" />
         {saveFailed && <p role="alert">Your changes aren’t being saved. Check that browser storage is allowed and not full.</p>}
         {tab === 'Hub' ? (
           <>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5 pt-2 sm:grid-cols-3">
-              {FOLDERS.map(([name, Icon]) => (
-                <button key={name} className="folder" onClick={() => open(name)}><Icon size={26} />{name}</button>
-              ))}
-            </div>
+            <Showcase onOpen={open} />
+            <PondShowcase />
+            <Folders onOpen={open} />
             <Look />
             <Toggles />
           </>
         ) : (
           <>
             <button className="pill print:hidden" onClick={() => open('Hub')}>← Hub</button>
-            <h2 className="font-display text-2xl">{tab}</h2>
+            <h2 className="headline">{tab}</h2>
             {folder[2]
               ? <Card title="Coming soon"><p>This folder fills up in {folder[2]}.</p></Card>
               : <Modules folder={tab} />}

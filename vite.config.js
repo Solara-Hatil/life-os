@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'Vision & Growth 2027',
         short_name: 'Vision 2027',
         display: 'standalone',
-        background_color: '#140A0D',
-        theme_color: '#140A0D',
+        background_color: '#F7F4F2',
+        theme_color: '#F7F4F2',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
